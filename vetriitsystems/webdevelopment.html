@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/1eb285fc87.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Fredoka:wght@300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 70px; /* Moved logo slightly right */
+  background-color: #fff;
+  box-shadow: 0 6px 4px rgba(34, 34, 34, 0.05);
+}
+
+.logo img {
+  height: 60px; /* your logo height */
+  transition: transform 0.4s ease;
+}
+
+/* Hover Animation */
+.logo img:hover {
+  animation: shakeZoom 0.6s ease;
+  transform: scale(1.1);
+}
+
+/* Keyframes for Shake + Zoom effect */
+@keyframes shakeZoom {
+  0% { transform: scale(1.1) translateX(0); }
+  20% { transform: scale(1.1) translateX(-3px); }
+  40% { transform: scale(1.1) translateX(3px); }
+  60% { transform: scale(1.1) translateX(-2px); }
+  80% { transform: scale(1.1) translateX(2px); }
+  100% { transform: scale(1.1) translateX(0); }
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  gap: 60px;
+  margin-right: 40px; /* Reduced space before Enquiry button */
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Hover underline animation (left → right) */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #0066ff;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0066ff;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  color: #0066ff;
+}
+
+/* Enquiry Button */
+.enquiry-btn button {
+  background-color: #0066ff;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-right: 10px; /* Keep button close to nav links */
+}
+
+.enquiry-btn button:hover {
+  background-color: #004cd6;
+}
+.webdev-section{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:60px 100px;
+    gap:50px;
+}
+
+.wd-left{
+    flex:1;
+}
+
+.wd-left h2{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.wd-left h2 span{
+    color:#006bff;
+}
+
+.wd-left p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.wd-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.wd-right img{
+    width:100%;
+    max-width:500px;
+}
+
+
+/* Stage Cards Section */
+.stages-section{
+    display:flex;
+    justify-content:left;
+    padding:40px 10px;
+    gap:35px;
+    margin-left: 80px;
+}
+
+.stage-card{
+    width:12%;
+    background:#f0f0f0;
+    padding:10px 10px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition:transform 0.4s ease, box-shadow 0.4s ease;
+    cursor:pointer;
+}
+
+.stage-icon{
+    width:70px;
+    margin-bottom:20px;
+    transition:transform 0.4s ease;
+}
+
+.stage-card h3{
+    font-size:20px;
+    font-weight:600;
+    line-height:1.4;
+}
+
+/* Tilt Right Animation on Hover */
+.stage-card:hover{
+    transform:rotate(4deg) scale(1.04);
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.stage-card:hover .stage-icon{
+    transform:rotate(10deg) scale(1.1);
+}
+.website-section{
+    width:100%;
+    padding:60px 100px;
+}
+
+/* Flex container */
+
+.web-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:50px;
+}
+
+
+/* Reverse layout for 2nd section */
+.web-box reverse{
+    flex-direction:row-reverse;
+}
+
+/* Text section */
+.web-text{
+    flex:1;
+}
+
+.web-text h2{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.web-text h2 span{
+    color:#006bff;
+}
+
+.web-text p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* Image section */
+.web-img{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.web-img img{
+    width:100%;
+    max-width:480px;
+}
+
+/* Responsive */
+@media (max-width:900px){
+    .web-box, .web-box.reverse{
+        flex-direction:column;
+        text-align:center;
+    }
+    .website-section{
+        padding:40px 20px;
+    }
+}
+.pricing-section{
+    text-align:center;
+    padding:20px 0;
+}
+
+.heading{
+    font-size:32px;
+    margin-bottom:50px;
+    font-weight:600;
+}
+.heading span{
+    color:#0075ff;
+}
+
+.pricing-container{
+    display:flex;
+    justify-content:space-between;
+    gap:50px;
+    padding:0 80px;
+}
+
+.price-card{
+    background:#cce0f6;
+    width:30%;
+    padding:0 30px 40px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:transform .4s ease, box-shadow .4s ease;
+    position:relative;
+    overflow:hidden;
+
+    /* PERFECT ROUNDED BOTTOM */
+    border-bottom-left-radius:120px;
+    border-bottom-right-radius:120px;
+}
+
+/* Zoom-in card on hover */
+.price-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* Top Blue Rounded Shape */
+.price-top{
+    background:#006cff;
+    height:120px;
+    border-radius:0 0 100% 100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.price-top h3{
+    color:#fff;
+    margin:0;
+    font-size:20px;
+}
+
+/* Floating price bubble with bounce animation */
+.price-badge{
+    position:absolute;
+    top:85px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#00b7ff;
+    color:#fff;
+    padding:12px 25px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    animation:bounce 2s infinite ease-in-out;
+}
+
+/* Natural smooth bounce animation */
+@keyframes bounce{
+    0%,100%{ transform:translate(-50%,0); }
+    50%{ transform:translate(-50%,-10px); }
+}
+
+.features{
+    list-style:none;
+    margin-top:70px;
+    text-align:left;
+    padding-left:0;
+}
+.features li{
+    margin:10px 0;
+    font-size:14px;
+}
+
+/* Button */
+.book-btn{
+    margin-top:25px;
+    background:#006cff;
+    border:none;
+    padding:10px 25px;
+    color:#fff;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.book-btn:hover{
+    background:#004fcc;
+}
+.footer-container {
+    background-color: #0040ff; /* A strong blue color */
+    color: white;
+    padding-top: 150px;
+    padding: 40px 80px; /* Adjust padding for desired height and width */
+    display: flex;
+    justify-content: space-between; /* Distribute sections evenly */
+    align-items: flex-start; /* Align items to the top of the container */
+}
+.footer-section {
+    padding: 0 20px;
+}
+
+/* Headings for Quick Links, Contact Details, Follow Us */
+.footer-section h3 {
+    color: #000;
+    font-size: 1.25em; /* Larger size for the headings */
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+    white-space: nowrap; /* Keep headings on a single line */
+}
+
+/* --- Brand Info (Logo and Text) --- */
+.brand-info {
+    display: flex;
+    align-items: center;
+    flex-direction: column; /* Stack logo and text vertically */
+    align-items: flex-start; /* Align text/logo parts to the left */
+}
+
+.footer-logo {
+    /* Adjust size to match the image, assuming a square shape for the logo */
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.brand-text h1 {
+    font-size: 1.8em;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.brand-text h2 {
+    font-size: 1.8em;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* --- Quick Links Styling --- */
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quick-links li {
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.quick-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+}
+
+.quick-links a:hover {
+    color: #e1ec13;
+   transform: translateX(5px);
+}
+
+/* --- Contact Details Styling --- */
+.contact-details p {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 10px 0;
+    font-size: 1em;
+}
+
+/* Icon spacing for Contact Details (requires Font Awesome) */
+.contact-details i {
+    margin-right: 10px;
+    margin-top: 3px; /* Fine-tune vertical alignment with text */
+    font-size: 1.1em;
+}
+
+/* --- Follow Us Styling --- */
+.social-icons a {
+    color: white;
+    font-size: 1.5em; /* Size of the social media icons */
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+   
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #223af7;
+    border-radius: 50%;
+}
+ .social-icons a:hover {
+     background-color: #f6f7f7;
+     color: #000;
+    transform: translateY(-5px);
+        }
+
+</style>
+</head>
+<body>
+     <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="images/vetriitsystemslogo.webp" alt="Vetri IT Systems Logo"></a>
+    </div>
+    <nav class="nav-links">
+      <a href="aboutus.html">About Us</a>
+      <a href="webdevelopment.html" class="active">Web Development</a>
+      <a href="softwaredevelopment.html">Software Development</a>
+      <a href="digitalmarketing.html">Digital Marketing</a>
+    </nav>
+    <div class="enquiry-btn">
+      <button>Enquiry</button>
+    </div>
+  </header>
+  <section class="webdev-section">
+
+    <div class="wd-left">
+        <h2><span>Web</span> Development</h2>
+
+        <p>
+            Give Better Visibility to your Business with Dynamic & Responsive Websites 
+            to reach Millions of People and Boost your Business!!! Give a Try to launch 
+            your website within 2 Days..! Vetri IT Systems Provides a Website within 
+            2 Days..!!! Connect with Us to Boost Your Business Today!!!
+        </p>
+
+        <p>
+            We provide end-to-end website development services, starting with intuitive 
+            web design layouts that ensure a seamless user experience. Our process 
+            includes responsive design, front-end and back-end development, rigorous 
+            testing, and optimization for speed and security. From concept to launch, 
+            we deliver high-quality websites tailored to your business needs.
+        </p>
+    </div>
+
+    <div class="wd-right">
+        <img src="images/VIS web development-DlJbOtdE.webp" alt="web development image">
+    </div>
+
+</section>
+
+
+<!-- 5 Stages Cards -->
+<section class="stages-section">
+
+    <div class="stage-card" style="background:#ffe5e5;">
+        <img src="images/requirement stage.webp" class="stage-icon">
+        <h3>Requirement<br>Stage</h3>
+    </div>
+
+    <div class="stage-card" style="background:#d8ffe5;">
+        <img src="images/design stage.webp" class="stage-icon">
+        <h3>Design<br>Stage</h3>
+    </div>
+
+    <div class="stage-card" style="background:#e3ebff;">
+        <img src="images/development stage.webp" class="stage-icon">
+        <h3>Development<br>Stage</h3>
+    </div>
+
+    <div class="stage-card" style="background:#fff6ce;">
+        <img src="images/testing stage.webp" class="stage-icon">
+        <h3>Testing<br>Stage</h3>
+    </div>
+
+    <div class="stage-card" style="background:#dbeaff;">
+        <img src="images/deployment stage.webp" class="stage-icon">
+        <h3>Deployment<br>Stage</h3>
+    </div>
+
+</section>
+<section class="website-section">
+
+    <!-- Static Website -->
+    <div class="web-box">
+        <div class="web-text">
+            <h2><span>Static</span> Website</h2>
+            <p>
+                A static website is a simple and reliable solution for service-based projects. 
+                It delivers content quickly without relying on databases or dynamic processing. 
+                Ideal for portfolios, company profiles, or informational pages, it ensures fast 
+                performance and low maintenance costs.
+            </p>
+        </div>
+
+        <div class="web-img">
+            <img src="images/static.webp" alt="Static Website Image">
+        </div>
+    </div>
+
+
+    <!-- Dynamic Website -->
+    <div class="web-box reverse">
+        <div class="web-img">
+            <img src="images/dynamic.webp" alt="Dynamic Website Image">
+        </div>
+
+        <div class="web-text">
+            <h2><span>Dynamic</span> Website</h2>
+            <p>
+                A dynamic website is an interactive platform that updates content in real time 
+                based on user inputs or actions. It uses databases and server-side scripting 
+                to deliver personalized experiences, making it ideal for service projects like 
+                user portals, e-commerce sites, or dashboards. Dynamic websites enhance 
+                engagement and provide scalable, efficient solutions for modern businesses.
+            </p>
+        </div>
+    </div>
+
+      <!-- Eccomerce Website -->
+    <div class="web-box">
+        <div class="web-text">
+            <h2><span>E-Commerce</span> Website</h2>
+            <p>
+               An e-commerce website serves as a digital storefront, enabling businesses to 
+               showcase and sell products or services online. With secure payment gateways, 
+               intuitive navigation, and a seamless user experience, it ensures efficient 
+               transactions and customer satisfaction. Tailored to your business needs, 
+               it drives sales and enhances brand visibility.
+            </p>
+        </div>
+
+        <div class="web-img">
+            <img src="images/ecommerce gif-BqfFZkiq.webp" alt="Static Website Image">
+        </div>
+    </div>
+
+</section>
+<section class="pricing-section">
+    <h2 class="heading">Plans <span>&</span> Pricing</h2>
+
+    <div class="pricing-container">
+
+        <!-- BASIC PLAN -->
+        <div class="price-card">
+            <div class="price-top">
+                <h3>Basic Plan</h3>
+            </div>
+
+            <div class="price-badge">₹7,999</div>
+
+            <ul class="features">
+                <li>✔ 5 pages Website</li>
+                <li>✔ 1 Year Free Domain Name (.com .in .org)</li>
+                <li>✔ 1 Year Free Hosting (Unlimited Space)</li>
+                <li>✔ Dynamic Website (Premium Design)</li>
+                <li>✔ Admin Access</li>
+                <li>✔ Lifetime 24/7 Free Hosting Support</li>
+                <li>✔ Unlimited Images & Videos Upload</li>
+                <li>✔ Free SSL Certificates</li>
+                <li>✔ 5 Free Email Id</li>
+                <li>✔ SEO Friendly Website</li>
+                <li>✔ 100% Responsive Website</li>
+                <li>✔ Live Chat Integration</li>
+                <li>✔ Payment Gateway Integration</li>
+                <li>✔ Social Media Integration</li>
+                <li>✔ Call Button Integration</li>
+                <li>✔ WhatsApp Button Integration</li>
+                <li>✔ Inquiry Form</li>
+            </ul>
+
+            <button class="book-btn">Book Now</button>
+        </div>
+
+
+        <!-- STANDARD PLAN -->
+        <div class="price-card">
+            <div class="price-top">
+                <h3>Standard Plan</h3>
+            </div>
+
+            <div class="price-badge">₹14,999</div>
+
+            <ul class="features">
+                <li>✔ 10 pages Website</li>
+                <li>✔ 1 Year Free Domain Name (.com .in .org)</li>
+                <li>✔ 1 Year Free Hosting (Unlimited Space)</li>
+                <li>✔ Dynamic Website (Premium Design)</li>
+                <li>✔ Admin Access</li>
+                <li>✔ Lifetime 24/7 Free Hosting Support</li>
+                <li>✔ Unlimited Images & Videos Upload</li>
+                <li>✔ Free SSL Certificates</li>
+                <li>✔ 10 Free Email Id</li>
+                <li>✔ SEO Friendly Website</li>
+                <li>✔ 100% Responsive Website</li>
+                <li>✔ Live Chat Integration</li>
+                <li>✔ Payment Gateway Integration</li>
+                <li>✔ Social Media Integration</li>
+                <li>✔ Call Button Integration</li>
+                <li>✔ WhatsApp Button Integration</li>
+                <li>✔ Inquiry Form</li>
+            </ul>
+
+            <button class="book-btn">Book Now</button>
+        </div>
+
+
+        <!-- PREMIUM PLAN -->
+        <div class="price-card">
+            <div class="price-top">
+                <h3>Premium Plan</h3>
+            </div>
+
+            <div class="price-badge">₹25,999</div>
+
+            <ul class="features">
+                <li>✔ 15 pages Website</li>
+                <li>✔ 1 Year Free Domain Name (.com .in .org)</li>
+                <li>✔ 1 Year Free Hosting (Unlimited Space)</li>
+                <li>✔ Dynamic Website (Premium Design)</li>
+                <li>✔ Admin Access</li>
+                <li>✔ Lifetime 24/7 Free Hosting Support</li>
+                <li>✔ Unlimited Images & Videos Upload</li>
+                <li>✔ Free SSL Certificates</li>
+                <li>✔ 15 Free Email Id</li>
+                <li>✔ SEO Friendly Website</li>
+                <li>✔ 100% Responsive Website</li>
+                <li>✔ Live Chat Integration</li>
+                <li>✔ Payment Gateway Integration</li>
+                <li>✔ Social Media Integration</li>
+                <li>✔ Call Button Integration</li>
+                <li>✔ WhatsApp Button Integration</li>
+                <li>✔ Inquiry Form</li>
+            </ul>
+
+            <button class="book-btn">Book Now</button>
+        </div>
+
+    </div>
+</section>
+<footer class="footer-container">
+    <div class="footer-section brand-info">
+        <img src="images/vetriitsystemslogo.webp" alt="Vetri IT Systems Logo" class="footer-logo">
+        <div class="brand-text">
+            <h1>Vetri</h1>
+            <h2>IT Systems</h2>
+        </div>
+    </div>
+
+    <div class="footer-section quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Software Development</a></li>
+            <li><a href="#">Digital Marketing</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section contact-details">
+        <h3>Contact Details</h3>
+        <p><i class="fa fa-phone"></i> 8438558827, 8438558527</p>
+        <p><i class="fa fa-envelope"></i> business@vetriit.com</p>
+        <p><i class="fa fa-map-marker"></i> VTS & VIS, Apriti's Complex, Shanthi Complex, Surandai.</p>
+    </div>
+
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+            <a href="#"><i class="fa fa-instagram"></i></a>
+            <a href="#"><i class="fa fa-linkedin"></i></a>
+            <a href="#"><i class="fa fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri IT Systems</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/1eb285fc87.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Fredoka:wght@300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 70px; /* Moved logo slightly right */
+  background-color: #fff;
+  box-shadow: 0 6px 4px rgba(34, 34, 34, 0.05);
+}
+
+.logo img {
+  height: 60px; /* your logo height */
+  transition: transform 0.4s ease;
+}
+
+/* Hover Animation */
+.logo img:hover {
+  animation: shakeZoom 0.6s ease;
+  transform: scale(1.1);
+}
+
+/* Keyframes for Shake + Zoom effect */
+@keyframes shakeZoom {
+  0% { transform: scale(1.1) translateX(0); }
+  20% { transform: scale(1.1) translateX(-3px); }
+  40% { transform: scale(1.1) translateX(3px); }
+  60% { transform: scale(1.1) translateX(-2px); }
+  80% { transform: scale(1.1) translateX(2px); }
+  100% { transform: scale(1.1) translateX(0); }
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  gap: 60px;
+  margin-right: 40px; /* Reduced space before Enquiry button */
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Hover underline animation (left → right) */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #0066ff;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0066ff;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  color: #0066ff;
+}
+
+/* Enquiry Button */
+.enquiry-btn button {
+  background-color: #0066ff;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-right: 10px; /* Keep button close to nav links */
+}
+
+.enquiry-btn button:hover {
+  background-color: #004cd6;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: space-between;
+  padding: 80px 100px;
+  gap: 40px;
+}
+
+/* Left Content */
+.hero-content {
+  max-width: 600px;
+
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+  color: #0066ff;
+}
+
+.hero-content p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-content p a {
+  color: #0066ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero-content p a:hover {
+  text-decoration: underline;
+}
+
+/* Stats Section */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats div {
+  text-align: center;
+  
+
+}
+
+.stats h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+}
+
+.stats p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* Divider Between Stats */
+.divider {
+  width: 1px;
+  height: 35px;
+  background-color: #ccc;
+}
+
+/* Button */
+.cta-btn {
+  background-color: #0066ff;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #004cd6;
+}
+
+/* Right Image */
+.hero-image img {
+  width: 500px;
+  height: auto;
+  transition: 0.2s ease-in-out;
+}
+.hero-image img:hover{
+  transform: scale(1.1);
+}
+.why-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  padding: 80px 100px;
+}
+
+/* Left Image Section */
+.why-image {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-image::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('abstract-bg.png') no-repeat center/contain;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.why-image img {
+  width: 85%;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+/* Right Content */
+.why-content {
+  max-width: 500px;
+}
+
+.why-content h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+.why-content h2 span {
+  color: #0066ff;
+}
+
+/* Features List */
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.features li img {
+  width: 40px;
+  height: 40px;
+  background-color: #eaf1ff;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+.features li p {
+  font-size: 17px;
+  color: #222;
+}
+.work-process {
+  text-align: center;
+  padding: 80px 120px;
+  position: relative;
+}
+
+.title h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.title h2 span {
+  color: #0066ff;
+}
+
+.title p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.process-path {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.path-line {
+  width: 100%;
+  opacity: 0.8;
+}
+
+.step {
+  position: absolute;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.icon-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #ffeef0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto;
+}
+
+.icon-circle img {
+  width: 50px;
+  height: 50px;
+}
+
+.step p {
+  font-weight: 600;
+  color: #0066ff;
+  font-size: 16px;
+}
+
+.number {
+  font-size: 48px;
+  font-weight: 700;
+  color: #f2f2f2;
+  position: absolute;
+  top: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+/* Position Each Step (adjusted for the curved path) */
+.step1 { top: 65%; left: 10%; }
+.step2 { top: 38%; left: 27%; }
+.step3 { top: 58%; left: 44%; }
+.step4 { top: 78%; left: 59%; }
+.step5 { top: 50%; left: 75%; }
+.step6 { top: 35%; left: 90%; }
+
+@media (max-width: 991px) {
+  .path-line {
+    display: none;
+  }
+  .process-path {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  .step {
+    position: static;
+    transform: none;
+  }
+}
+.footer-container {
+    background-color: #0040ff; /* A strong blue color */
+    color: white;
+    padding: 40px 80px; /* Adjust padding for desired height and width */
+    display: flex;
+    justify-content: space-between; /* Distribute sections evenly */
+    align-items: flex-start; /* Align items to the top of the container */
+}
+
+/* --- Section Styling --- */
+.footer-section {
+    padding: 0 20px;
+}
+
+/* Headings for Quick Links, Contact Details, Follow Us */
+.footer-section h3 {
+    color: #000;
+    font-size: 1.25em; /* Larger size for the headings */
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+    white-space: nowrap; /* Keep headings on a single line */
+}
+
+/* --- Brand Info (Logo and Text) --- */
+.brand-info {
+    display: flex;
+    align-items: center;
+    flex-direction: column; /* Stack logo and text vertically */
+    align-items: flex-start; /* Align text/logo parts to the left */
+}
+
+.footer-logo {
+    /* Adjust size to match the image, assuming a square shape for the logo */
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.brand-text h1 {
+    font-size: 1.8em;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.brand-text h2 {
+    font-size: 1.8em;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* --- Quick Links Styling --- */
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quick-links li {
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.quick-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+}
+
+.quick-links a:hover {
+    color: #e1ec13;
+   transform: translateX(5px);
+}
+
+/* --- Contact Details Styling --- */
+.contact-details p {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 10px 0;
+    font-size: 1em;
+}
+
+/* Icon spacing for Contact Details (requires Font Awesome) */
+.contact-details i {
+    margin-right: 10px;
+    margin-top: 3px; /* Fine-tune vertical alignment with text */
+    font-size: 1.1em;
+}
+
+/* --- Follow Us Styling --- */
+.social-icons a {
+    color: white;
+    font-size: 1.5em; /* Size of the social media icons */
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+   
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #223af7;
+    border-radius: 50%;
+}
+ .social-icons a:hover {
+     background-color: #f6f7f7;
+     color: #000;
+    transform: translateY(-5px);
+        }
+@media(max-width:400px){
+
+    .hamburger{
+        display:block;  /* show hamburger */
+    }
+
+    .nav-links{
+        position:fixed;
+        top:70px;
+        left:-100%;
+        flex-direction:column;
+        width:100%;
+        background:white;
+        padding:20px 0;
+        box-shadow:0 5px 15px rgba(0,0,0,0.12);
+        transition:0.4s ease;
+        text-align:center;
+        gap:20px;
+    }
+
+    .nav-links.active{
+        left:0;  /* slide-in menu */
+    }
+}
+    </style>
+</head>
+<body>
+     <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="images/vetriitsystemslogo.webp" alt="Vetri IT Systems Logo"></a>
+    </div>
+    <nav class="nav-links">
+      <a href="aboutus.html">About Us</a>
+      <a href="webdevelopment.html">Web Development</a>
+      <a href="softwaredevelopment.html">Software Development</a>
+      <a href="digitalmarketing.html">Digital Marketing</a>
+    </nav>
+    <div class="enquiry-btn">
+      <button>Enquiry</button>
+    </div>
+  </header>
+
+   <section class="hero">
+    <div class="hero-content">
+      <h1><span>Technology</span> is best when it brings people together.</h1>
+      <p>
+        At <a href="#">Vetri IT Systems</a>, we specialize in providing advanced
+        technology solutions tailored to meet the unique needs of every business.
+      </p>
+
+      <div class="stats">
+        <div>
+          <h2>20+</h2>
+          <p>Projects</p>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <h2>20+</h2>
+          <p>Clients</p>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <h2>30+</h2>
+          <p>Technologies</p>
+        </div>
+      </div>
+
+      <button class="cta-btn">Get Started</button>
+    </div>
+
+    <div class="hero-image">
+      <img src="images/homepage 1.webp" alt="Developers illustration">
+    </div>
+  </section>
+  <section class="why-section">
+    <div class="why-image">
+      <img src="images/homepage 2.webp" alt="Business Woman">
+    </div>
+
+    <div class="why-content">
+      <h2>Why We Are The <span>Best</span> From Others?</h2>
+
+      <ul class="features">
+        <li>
+          <img src="images/VIS on time delivery-CC7cfGol.webp" alt="On Time Delivery">
+          <p>On Time Delivery</p>
+        </li>
+        <li>
+          <img src="images/quality.png" alt="Quality Services">
+          <p>Quality Services</p>
+        </li>
+        <li>
+          <img src="images/expertise.png" alt="Expertise">
+          <p>Expertise that Leads</p>
+        </li>
+        <li>
+          <img src="images/afford.png" alt="Affordable Price">
+          <p>Affordable Price</p>
+        </li>
+        <li>
+          <img src="images/best.png" alt="Customer Support">
+          <p>Best Customer Support</p>
+        </li>
+        <li>
+          <img src="images/proven.png" alt="Proven Results">
+          <p>Proven Results and happy clients</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="work-process">
+    <div class="title">
+      <h2>Our <span>Work Process</span></h2>
+      <p>
+        Our innovative process combines cutting-edge technology with creative problem-solving, 
+        ensuring tailored solutions that drive efficiency and growth for our clients.
+      </p>
+    </div>
+
+    <div class="process-path">
+      <img src="images/curve.webp" alt="Process Path" class="path-line">
+
+    </div>
+  </section>
+
+  <footer class="footer-container">
+    <div class="footer-section brand-info">
+        <img src="images/vetriitsystemslogo.webp" alt="Vetri IT Systems Logo" class="footer-logo">
+        <div class="brand-text">
+            <h1>Vetri</h1>
+            <h2>IT Systems</h2>
+        </div>
+    </div>
+
+    <div class="footer-section quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Software Development</a></li>
+            <li><a href="#">Digital Marketing</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section contact-details">
+        <h3>Contact Details</h3>
+        <p><i class="fa fa-phone"></i> 8438558827, 8438558527</p>
+        <p><i class="fa fa-envelope"></i> business@vetriit.com</p>
+        <p><i class="fa fa-map-marker"></i> VTS & VIS, Apriti's Complex, Shanthi Complex, Surandai.</p>
+    </div>
+
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+            <a href="#"><i class="fa fa-instagram"></i></a>
+            <a href="#"><i class="fa fa-linkedin"></i></a>
+            <a href="#"><i class="fa fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+    
+</body>
+</html>

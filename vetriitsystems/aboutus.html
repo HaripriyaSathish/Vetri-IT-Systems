@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/1eb285fc87.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Fredoka:wght@300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 70px; /* Moved logo slightly right */
+  background-color: #fff;
+  box-shadow: 0 6px 4px rgba(34, 34, 34, 0.05);
+}
+
+.logo img {
+  height: 60px; /* your logo height */
+  transition: transform 0.4s ease;
+}
+
+/* Hover Animation */
+.logo img:hover {
+  animation: shakeZoom 0.6s ease;
+  transform: scale(1.1);
+}
+
+/* Keyframes for Shake + Zoom effect */
+@keyframes shakeZoom {
+  0% { transform: scale(1.1) translateX(0); }
+  20% { transform: scale(1.1) translateX(-3px); }
+  40% { transform: scale(1.1) translateX(3px); }
+  60% { transform: scale(1.1) translateX(-2px); }
+  80% { transform: scale(1.1) translateX(2px); }
+  100% { transform: scale(1.1) translateX(0); }
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  gap: 60px;
+  margin-right: 40px; /* Reduced space before Enquiry button */
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Hover underline animation (left → right) */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #0066ff;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #0066ff;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  color: #0066ff;
+}
+
+/* Enquiry Button */
+.enquiry-btn button {
+  background-color: #0066ff;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-right: 10px; /* Keep button close to nav links */
+}
+
+.enquiry-btn button:hover {
+  background-color: #004cd6;
+}
+.about-section{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 100px;
+    gap: 50px;
+}
+
+.about-content{
+    flex: 1;
+}
+
+.about-content h2{
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.about-content h2 span{
+    color: #0056ff;
+}
+
+.about-content p{
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.about-image{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.about-image img{
+    width: 100%;
+    max-width: 400px;
+     transition: transform 0.4s ease-in-out;
+}
+.about-image img:hover{
+    transform: scale(1.08);
+}
+.vm-section{
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 100px;
+}
+
+.vm-card{
+    background: #dff0ff;
+    padding: 60px 50px 50px;
+    border-radius: 20px;
+    width: 48%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(241, 239, 239, 0.973);
+   transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.vm-card:hover{
+    transform: scale(1.05);
+     box-shadow: 0 20px 35px rgba(0,0,0,0.18);
+}
+.vm-icon{
+    width: 100px;
+    height: 100px;
+    background: rgb(65, 122, 246);
+    border-radius: 50%;
+    overflow: hidden;
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce 2.5s infinite ease-in-out;
+}
+
+.vm-icon img{
+    width: 70px;
+}
+
+.vm-card h2{
+    margin-top: 30px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.vm-card h2 span{
+    color: #0057ff;
+}
+
+.vm-card p{
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* Natural Bouncing Animation */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-15px);
+    }
+}
+.footer-container {
+    background-color: #0040ff; /* A strong blue color */
+    color: white;
+    padding-top: 50px;
+    padding: 40px 80px; /* Adjust padding for desired height and width */
+    display: flex;
+    justify-content: space-between; /* Distribute sections evenly */
+    align-items: flex-start; /* Align items to the top of the container */
+}
+.footer-section {
+    padding: 0 20px;
+}
+
+/* Headings for Quick Links, Contact Details, Follow Us */
+.footer-section h3 {
+    color: #000;
+    font-size: 1.25em; /* Larger size for the headings */
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+    white-space: nowrap; /* Keep headings on a single line */
+}
+
+/* --- Brand Info (Logo and Text) --- */
+.brand-info {
+    display: flex;
+    align-items: center;
+    flex-direction: column; /* Stack logo and text vertically */
+    align-items: flex-start; /* Align text/logo parts to the left */
+}
+
+.footer-logo {
+    /* Adjust size to match the image, assuming a square shape for the logo */
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.brand-text h1 {
+    font-size: 1.8em;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.brand-text h2 {
+    font-size: 1.8em;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* --- Quick Links Styling --- */
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quick-links li {
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.quick-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+}
+
+.quick-links a:hover {
+    color: #e1ec13;
+   transform: translateX(5px);
+}
+
+/* --- Contact Details Styling --- */
+.contact-details p {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 10px 0;
+    font-size: 1em;
+}
+
+/* Icon spacing for Contact Details (requires Font Awesome) */
+.contact-details i {
+    margin-right: 10px;
+    margin-top: 3px; /* Fine-tune vertical alignment with text */
+    font-size: 1.1em;
+}
+
+/* --- Follow Us Styling --- */
+.social-icons a {
+    color: white;
+    font-size: 1.5em; /* Size of the social media icons */
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+   
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #223af7;
+    border-radius: 50%;
+}
+ .social-icons a:hover {
+     background-color: #f6f7f7;
+     color: #000;
+    transform: translateY(-5px);
+        }
+</style>
+</head>
+<body>
+     <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="images/vetriitsystemslogo.webp" alt="Vetri IT Systems Logo"></a>
+    </div>
+    <nav class="nav-links">
+      <a href="aboutus.html" class="active">About Us</a>
+      <a href="webdevelopment.html">Web Development</a>
+      <a href="softwaredevelopment.html">Software Development</a>
+      <a href="digitalmarketing.html">Digital Marketing</a>
+    </nav>
+    <div class="enquiry-btn">
+      <button>Enquiry</button>
+    </div>
+  </header>
+  <section class="about-section">
+    <div class="about-content">
+        <h2><span>About</span> Us</h2>
+
+        <p>
+            Vetri IT Systems is a dynamic IT solutions provider, specializing in
+            cutting-edge technology services. We deliver innovative software
+            development, IT consulting, and digital transformation solutions
+            tailored to meet diverse business needs. Committed to excellence,
+            we empower organizations with reliable, scalable, and cost-effective
+            technology solutions.
+        </p>
+    </div>
+
+    <div class="about-image">
+        <img src="images/VIS About us-hl3nVpCm.webp" alt="about image">
+        <!-- Replace about.png with your image path -->
+    </div>
+</section>
+<section class="vm-section">
+
+    <!-- Vision Card -->
+    <div class="vm-card">
+        <div class="vm-icon">
+            <img src="images/VIS Vision-CIQsaNn3.webp" alt="vision icon">
+        </div>
+        <h2>Our <span>Vision</span></h2>
+        <p>
+            To be a globally recognized leader in delivering innovative IT solutions that
+            transform businesses and create a sustainable impact. We envision a future
+            where technology seamlessly empowers organizations to achieve their goals,
+            enhance customer experiences, and drive growth. By staying ahead of emerging
+            trends and fostering creativity, we aim to set new benchmarks in the IT
+            industry, contributing to a digitally connected and efficient world.
+        </p>
+    </div>
+
+    <!-- Mission Card -->
+    <div class="vm-card">
+        <div class="vm-icon">
+            <img src="images/VIS mission-CURbG5kn.webp" alt="mission icon">
+        </div>
+        <h2>Our <span>Mission</span></h2>
+        <p>
+            At Vetri IT Systems, our mission is to harness the power of technology to
+            enable businesses to unlock their full potential. We are committed to
+            providing tailored, cutting-edge solutions that address complex challenges,
+            streamline operations, and enhance productivity. By prioritizing quality,
+            collaboration, and customer satisfaction, we strive to build long-lasting
+            partnerships based on trust and innovation. Our dedication extends to nurturing
+            talent, embracing diversity, and fostering a culture of continuous learning and
+            improvement to deliver excellence at every step.
+        </p>
+    </div>
+
+</section>
+<footer class="footer-container">
+    <div class="footer-section brand-info">
+        <img src="images/vetriitsystemslogo.webp" alt="Vetri IT Systems Logo" class="footer-logo">
+        <div class="brand-text">
+            <h1>Vetri</h1>
+            <h2>IT Systems</h2>
+        </div>
+    </div>
+
+    <div class="footer-section quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Software Development</a></li>
+            <li><a href="#">Digital Marketing</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section contact-details">
+        <h3>Contact Details</h3>
+        <p><i class="fa fa-phone"></i> 8438558827, 8438558527</p>
+        <p><i class="fa fa-envelope"></i> business@vetriit.com</p>
+        <p><i class="fa fa-map-marker"></i> VTS & VIS, Apriti's Complex, Shanthi Complex, Surandai.</p>
+    </div>
+
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+            <a href="#"><i class="fa fa-instagram"></i></a>
+            <a href="#"><i class="fa fa-linkedin"></i></a>
+            <a href="#"><i class="fa fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
